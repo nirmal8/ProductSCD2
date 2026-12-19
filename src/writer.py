@@ -3,7 +3,7 @@ def write_to_staging(df,project,dataset,staging_table):
     df.select("product_id", "name", "category", "price", "supplier", "status","effective_start_date", "effective_end_date", "is_current").write \
       .format('bigquery') \
       .option('table',f"{project}.{dataset}.{staging_table}") \
-      .option('temporaryGCSBucket','dataproc-test-bucket') \
+      .option('temporaryGCSBucket','dataproc-test-bucket123') \
       .mode('overwrite') \
       .save()
 def merge_scd2_bq(project,dataset,staging_table,target_table):
