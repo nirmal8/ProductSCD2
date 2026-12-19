@@ -18,7 +18,7 @@ def merge_scd2_bq(project,dataset,staging_table,target_table):
     on {on}
     when matched and {changes} then
     update set
-    T.is_current = False
+    T.is_current = False,
     T.effective_end_date = S.effective_start_date
     """
     insert_query = f"""
@@ -35,5 +35,5 @@ def archive_processed_csv(bucket_name:str,proc_date:str):
     bucket = client.bucket(bucket_name)
     src= bucket.blob(f"products/input/products_{proc_date}.csv")
     dst_name = f"products/archive/products_{proc_date}.csv"
-    bucket.copy_blob(src,dst_name)
+    bucket.copy_blob(src,bucket,dst_name)
     src.delete()
